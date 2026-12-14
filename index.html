@@ -96,19 +96,41 @@
   .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
     text-align:center;overflow:hidden;padding:140px 22px 90px}
   .hero-bg{position:absolute;inset:0;background:url("assets/img/hero.jpg") center 45%/cover no-repeat;
-    transform:scale(1.06);filter:saturate(.7) contrast(1.05);opacity:.42}
+    transform:scale(1.06);filter:saturate(.72) contrast(1.06);opacity:.55;
+    animation:luz-elefante 14s ease-in-out infinite alternate}
+  /* luz suave que percorre o elefante */
+  @keyframes luz-elefante{
+    0%  {filter:saturate(.72) contrast(1.06) brightness(1)}
+    50% {filter:saturate(.86) contrast(1.10) brightness(1.22)}
+    100%{filter:saturate(.78) contrast(1.07) brightness(1.08)}
+  }
+  /* facho de luz que varre o fundo, por cima da foto e abaixo do texto */
+  .hero-luz{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(46% 62% at 50% 46%, rgba(150,205,255,.30) 0%,
+      rgba(120,180,255,.14) 38%, rgba(0,0,0,0) 72%);
+    mix-blend-mode:screen;animation:luz-varre 18s ease-in-out infinite alternate}
+  @keyframes luz-varre{
+    0%  {transform:translate3d(-14%,4%,0) scale(1.02);opacity:.55}
+    50% {transform:translate3d(2%,-3%,0) scale(1.12);opacity:.95}
+    100%{transform:translate3d(13%,3%,0) scale(1.05);opacity:.65}
+  }
+  /* halo quente bem discreto, dá volume ao contorno do elefante */
+  .hero-halo{position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(38% 46% at 50% 40%, rgba(255,214,170,.14) 0%,
+      rgba(255,180,120,.05) 45%, rgba(0,0,0,0) 74%);
+    mix-blend-mode:screen;animation:halo-pulsa 9s ease-in-out infinite alternate}
+  @keyframes halo-pulsa{ from{opacity:.45} to{opacity:.9} }
   .hero-bg::after{content:"";position:absolute;inset:0;
     background:radial-gradient(120% 90% at 50% 15%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.75) 55%,#000 100%)}
   /* orbes de luz — abertos, em movimento lento */
   .orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
     mix-blend-mode:screen;opacity:.62;filter:blur(6px)}
-  .orb{position:absolute;border-radius:50%;will-change:transform;
+  .orb{position:absolute;border-radius:50%;will-change:transform,opacity;
     background:radial-gradient(circle at 50% 50%,
       var(--orb-cor, rgba(41,151,255,.55)) 0%,
       var(--orb-cor2, rgba(41,151,255,.20)) 38%,
       rgba(0,0,0,0) 70%);
-    animation:orb-flutua var(--dur,26s) cubic-bezier(.45,0,.55,1) infinite alternate,
-              orb-respira var(--dur-resp,9s) ease-in-out infinite alternate}
+    transform:translate3d(0,0,0)}
   .orb.o1{width:min(72vw,880px);aspect-ratio:1/1;left:-14%;top:-22%;
     --dur:26s; --dur-resp:11s;
     --orb-cor:rgba(41,151,255,.42); --orb-cor2:rgba(41,151,255,.13)}
@@ -122,10 +144,10 @@
     --dur:19s; --dur-resp:7s; animation-delay:-3s,-1s;
     --orb-cor:rgba(255,79,68,.20); --orb-cor2:rgba(255,79,68,.06)}
   @keyframes orb-flutua{
-    0%{translate:0 0; scale:1}
-    33%{translate:4.5% 4%; scale:1.05}
-    66%{translate:-3% 7%; scale:.97}
-    100%{translate:3.5% -3%; scale:1.03}
+    0%  {transform:translate3d(0,0,0) scale(1)}
+    33% {transform:translate3d(5%,4%,0) scale(1.06)}
+    66% {transform:translate3d(-3%,8%,0) scale(.96)}
+    100%{transform:translate3d(4%,-3%,0) scale(1.04)}
   }
   @keyframes orb-resp{
     from{opacity:.55}
@@ -135,7 +157,7 @@
   .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
   @media (prefers-reduced-motion:reduce){
-    .orb{animation:none!important}
+    .orb,.hero-bg,.hero-luz,.hero-halo{animation:none!important}
   }
   .hero .inner{position:relative;z-index:2;max-width:880px}
   .hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;
@@ -399,6 +421,8 @@
 
 <section class="hero" id="topo">
   <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-luz" aria-hidden="true"></div>
+  <div class="hero-halo" aria-hidden="true"></div>
   <div class="orbs" aria-hidden="true">
     <span class="orb o1"></span>
     <span class="orb o2"></span>
@@ -680,6 +704,32 @@
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.94.56 3.75 1.53 5.28L2 22l5.02-1.7a9.8 9.8 0 005.02 1.38h.01c5.43 0 9.84-4.4 9.84-9.84C21.9 6.4 17.48 2 12.04 2zm5.72 13.9c-.24.68-1.4 1.3-1.93 1.35-.53.05-1.03.24-3.46-.72-2.94-1.16-4.78-4.2-4.92-4.4-.14-.2-1.16-1.55-1.16-2.95s.73-2.09 1-2.38c.26-.29.58-.36.77-.36l.55.01c.18 0 .42-.07.65.5.24.58.82 2 .89 2.14.07.15.12.32.02.51-.1.2-.15.32-.29.49l-.44.5c-.14.15-.29.3-.12.59.17.29.75 1.23 1.6 2 1.1.98 1.9 1.24 2.2 1.38.28.15.45.12.62-.07.17-.2.72-.85.91-1.14.2-.29.39-.24.65-.14.27.1 1.68.79 1.97.93.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/></svg>
 </a>
 
+<script>
+(function(){
+  /* Orbes: movimento por requestAnimationFrame.
+     O CSS não consegue animar transform aqui porque cada orb tem
+     posicionamento próprio (left/top) e o navegador engolia o keyframe. */
+  var orbs = [].slice.call(document.querySelectorAll('.orb'));
+  if (!orbs.length) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var dados = orbs.map(function(el, i){
+    return { el: el, amp: 4 + i * 1.6, fase: i * 1.7, vel: 0.22 - i * 0.028 };
+  });
+  var t0 = performance.now();
+  function quadro(agora){
+    var t = (agora - t0) / 1000;
+    for (var i = 0; i < dados.length; i++){
+      var o = dados[i];
+      var dx = Math.sin(t * o.vel + o.fase) * o.amp;
+      var dy = Math.cos(t * o.vel * 0.78 + o.fase * 1.3) * o.amp * 0.8;
+      var esc = 1 + Math.sin(t * o.vel * 0.6 + o.fase) * 0.03;
+      o.el.style.transform = 'translate3d(' + dx.toFixed(2) + '%,' + dy.toFixed(2) + '%,0) scale(' + esc.toFixed(3) + ')';
+    }
+    requestAnimationFrame(quadro);
+  }
+  requestAnimationFrame(quadro);
+})();
+</script>
 <script>
 (function(){
   var pre = document.getElementById('pre');
