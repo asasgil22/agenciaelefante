@@ -96,35 +96,35 @@
   .hero{position:relative;min-height:100svh;display:flex;align-items:center;justify-content:center;
     text-align:center;overflow:hidden;padding:140px 22px 90px}
   .hero-bg{position:absolute;inset:0;background:url("assets/img/hero.jpg") center 45%/cover no-repeat;
-    transform:scale(1.06);filter:saturate(.72) contrast(1.06);opacity:.55;
-    animation:luz-elefante 14s ease-in-out infinite alternate}
-  /* luz suave que percorre o elefante */
+    transform:scale(1.06);filter:saturate(.72) contrast(1.06);opacity:.46;
+    animation:luz-elefante 18s ease-in-out infinite alternate}
+  /* luz suave que percorre o elefante — variação mínima, só o suficiente para respirar */
   @keyframes luz-elefante{
     0%  {filter:saturate(.72) contrast(1.06) brightness(1)}
-    50% {filter:saturate(.86) contrast(1.10) brightness(1.22)}
-    100%{filter:saturate(.78) contrast(1.07) brightness(1.08)}
+    50% {filter:saturate(.76) contrast(1.07) brightness(1.07)}
+    100%{filter:saturate(.74) contrast(1.06) brightness(1.03)}
   }
   /* facho de luz que varre o fundo, por cima da foto e abaixo do texto */
   .hero-luz{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(46% 62% at 50% 46%, rgba(150,205,255,.30) 0%,
-      rgba(120,180,255,.14) 38%, rgba(0,0,0,0) 72%);
-    mix-blend-mode:screen;animation:luz-varre 18s ease-in-out infinite alternate}
+    background:radial-gradient(42% 56% at 50% 46%, rgba(150,205,255,.13) 0%,
+      rgba(120,180,255,.06) 38%, rgba(0,0,0,0) 72%);
+    mix-blend-mode:screen;animation:luz-varre 22s ease-in-out infinite alternate}
   @keyframes luz-varre{
-    0%  {transform:translate3d(-14%,4%,0) scale(1.02);opacity:.55}
-    50% {transform:translate3d(2%,-3%,0) scale(1.12);opacity:.95}
-    100%{transform:translate3d(13%,3%,0) scale(1.05);opacity:.65}
+    0%  {transform:translate3d(-6%,2%,0) scale(1.01);opacity:.5}
+    50% {transform:translate3d(1%,-1.5%,0) scale(1.05);opacity:.78}
+    100%{transform:translate3d(6%,1.5%,0) scale(1.02);opacity:.58}
   }
   /* halo quente bem discreto, dá volume ao contorno do elefante */
   .hero-halo{position:absolute;inset:0;z-index:1;pointer-events:none;
-    background:radial-gradient(38% 46% at 50% 40%, rgba(255,214,170,.14) 0%,
-      rgba(255,180,120,.05) 45%, rgba(0,0,0,0) 74%);
-    mix-blend-mode:screen;animation:halo-pulsa 9s ease-in-out infinite alternate}
-  @keyframes halo-pulsa{ from{opacity:.45} to{opacity:.9} }
+    background:radial-gradient(34% 42% at 50% 40%, rgba(255,214,170,.07) 0%,
+      rgba(255,180,120,.025) 45%, rgba(0,0,0,0) 74%);
+    mix-blend-mode:screen;animation:halo-pulsa 12s ease-in-out infinite alternate}
+  @keyframes halo-pulsa{ from{opacity:.6} to{opacity:.85} }
   .hero-bg::after{content:"";position:absolute;inset:0;
     background:radial-gradient(120% 90% at 50% 15%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.75) 55%,#000 100%)}
   /* orbes de luz — abertos, em movimento lento */
   .orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
-    mix-blend-mode:screen;opacity:.62;filter:blur(6px)}
+    mix-blend-mode:screen;opacity:.5;filter:blur(8px)}
   .orb{position:absolute;border-radius:50%;will-change:transform,opacity;
     background:radial-gradient(circle at 50% 50%,
       var(--orb-cor, rgba(41,151,255,.55)) 0%,
@@ -133,16 +133,16 @@
     transform:translate3d(0,0,0)}
   .orb.o1{width:min(72vw,880px);aspect-ratio:1/1;left:-14%;top:-22%;
     --dur:26s; --dur-resp:11s;
-    --orb-cor:rgba(41,151,255,.42); --orb-cor2:rgba(41,151,255,.13)}
+    --orb-cor:rgba(41,151,255,.34); --orb-cor2:rgba(41,151,255,.10)}
   .orb.o2{width:min(52vw,640px);aspect-ratio:1/1;right:-8%;top:8%;
     --dur:31s; --dur-resp:13s; animation-delay:-6s,-3s;
-    --orb-cor:rgba(132,102,255,.34); --orb-cor2:rgba(132,102,255,.10)}
+    --orb-cor:rgba(132,102,255,.27); --orb-cor2:rgba(132,102,255,.08)}
   .orb.o3{width:min(44vw,520px);aspect-ratio:1/1;left:24%;bottom:-26%;
     --dur:23s; --dur-resp:8s; animation-delay:-12s,-5s;
-    --orb-cor:rgba(0,214,255,.30); --orb-cor2:rgba(0,214,255,.09)}
+    --orb-cor:rgba(0,214,255,.24); --orb-cor2:rgba(0,214,255,.07)}
   .orb.o4{width:min(26vw,320px);aspect-ratio:1/1;left:52%;top:-10%;
     --dur:19s; --dur-resp:7s; animation-delay:-3s,-1s;
-    --orb-cor:rgba(255,79,68,.20); --orb-cor2:rgba(255,79,68,.06)}
+    --orb-cor:rgba(255,79,68,.16); --orb-cor2:rgba(255,79,68,.05)}
   @keyframes orb-flutua{
     0%  {transform:translate3d(0,0,0) scale(1)}
     33% {transform:translate3d(5%,4%,0) scale(1.06)}
