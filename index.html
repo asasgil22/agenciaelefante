@@ -101,7 +101,7 @@
     background:radial-gradient(120% 90% at 50% 15%,rgba(0,0,0,.25) 0%,rgba(0,0,0,.75) 55%,#000 100%)}
   /* orbes de luz — abertos, em movimento lento */
   .orbs{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:1;
-    mix-blend-mode:screen;filter:blur(0px)}
+    mix-blend-mode:screen;opacity:.62;filter:blur(6px)}
   .orb{position:absolute;border-radius:50%;will-change:transform;
     background:radial-gradient(circle at 50% 50%,
       var(--orb-cor, rgba(41,151,255,.55)) 0%,
@@ -111,21 +111,21 @@
               orb-respira var(--dur-resp,9s) ease-in-out infinite alternate}
   .orb.o1{width:min(72vw,880px);aspect-ratio:1/1;left:-14%;top:-22%;
     --dur:26s; --dur-resp:11s;
-    --orb-cor:rgba(41,151,255,.78); --orb-cor2:rgba(41,151,255,.26)}
+    --orb-cor:rgba(41,151,255,.42); --orb-cor2:rgba(41,151,255,.13)}
   .orb.o2{width:min(52vw,640px);aspect-ratio:1/1;right:-8%;top:8%;
     --dur:31s; --dur-resp:13s; animation-delay:-6s,-3s;
-    --orb-cor:rgba(132,102,255,.62); --orb-cor2:rgba(132,102,255,.20)}
+    --orb-cor:rgba(132,102,255,.34); --orb-cor2:rgba(132,102,255,.10)}
   .orb.o3{width:min(44vw,520px);aspect-ratio:1/1;left:24%;bottom:-26%;
     --dur:23s; --dur-resp:8s; animation-delay:-12s,-5s;
-    --orb-cor:rgba(0,214,255,.52); --orb-cor2:rgba(0,214,255,.16)}
+    --orb-cor:rgba(0,214,255,.30); --orb-cor2:rgba(0,214,255,.09)}
   .orb.o4{width:min(26vw,320px);aspect-ratio:1/1;left:52%;top:-10%;
     --dur:19s; --dur-resp:7s; animation-delay:-3s,-1s;
-    --orb-cor:rgba(255,79,68,.34); --orb-cor2:rgba(255,79,68,.11)}
+    --orb-cor:rgba(255,79,68,.20); --orb-cor2:rgba(255,79,68,.06)}
   @keyframes orb-flutua{
-    0%{transform:translate3d(0,0,0) scale(1)}
-    33%{transform:translate3d(6%,5%,0) scale(1.08)}
-    66%{transform:translate3d(-4%,9%,0) scale(.95)}
-    100%{transform:translate3d(5%,-4%,0) scale(1.05)}
+    0%{translate:0 0; scale:1}
+    33%{translate:4.5% 4%; scale:1.05}
+    66%{translate:-3% 7%; scale:.97}
+    100%{translate:3.5% -3%; scale:1.03}
   }
   @keyframes orb-resp{
     from{opacity:.55}
