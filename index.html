@@ -160,7 +160,9 @@
     .orb,.hero-bg,.hero-luz,.hero-halo{animation:none!important}
   }
   .hero .inner{position:relative;z-index:2;max-width:880px}
-  .hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:700;letter-spacing:-.045em;line-height:1.02;
+  /* letter-spacing menos negativo + folga embaixo para o descendente do "g" não ser cortado */
+  .hero h1{font-size:clamp(2.6rem,7.2vw,5.4rem);font-weight:700;letter-spacing:-.028em;line-height:1.06;
+    padding-bottom:.14em;
     background:linear-gradient(180deg,#fff 30%,rgba(255,255,255,.72) 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .hero .sub{margin:22px auto 0;max-width:620px;font-size:clamp(1.05rem,2.2vw,1.4rem);
